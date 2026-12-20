@@ -1,0 +1,521 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage[a4paper,top=22.5mm,bottom=22.8mm,left=24.6mm,right=24.6mm,headheight=22pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr,microtype,booktabs,xcolor,graphicx,array,tabularx}
+\usepackage[unicode=true,colorlinks,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{182F42}
+\definecolor{main}{HTML}{192B37}
+\definecolor{green}{HTML}{007265}
+\definecolor{ash}{HTML}{516673}
+\definecolor{soft}{HTML}{BAD0CF}
+\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{red}{HTML}{AD421F}
+\hypersetup{urlcolor=green,linkcolor=green,citecolor=green,pdftitle={Moving sieve boundaries and the mean square of the Riemann zeta function},pdfauthor={Pauli Rikula},pdfsubject={Finite divisibility graphs and fractional-part autocorrelation}}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\lt}{<}\newcommand{\gt}{>}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\smallhdr}{\color{ash}\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont}
+\fancyhead[L]{\smallhdr\textcolor{green}{\textls[125]{ORDERED PRIME SIEVES}}\hspace{9pt}\textcolor{soft}{\textbar}\hspace{9pt}\textls[105]{CHAPTER CXCIII}}
+\fancyhead[R]{\smallhdr\textls[95]{\rightmark}}
+\fancyfoot[L]{\smallhdr\mdseries Pauli Rikula \hspace{8pt}/\hspace{8pt} Second draft\hspace{8pt}/\hspace{8pt}21 December 2026}
+\fancyfoot[R]{\smallhdr\color{green}\thepage\ \color{ash}/\ \pageref{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height .45pt\hfill}\vskip5pt}
+\newcommand{\heading}[2]{\par\pdfbookmark[1]{#1. #2}{sec#1}{\sffamily\bfseries\fontsize{18.6}{21.6}\selectfont\color{ink}\textcolor{green}{#1}\hspace{.55em}#2\par}\vspace{4pt}}
+\newcommand{\firstheading}[2]{\par\pdfbookmark[1]{#1. #2}{sec#1}\vspace{3pt}{\sffamily\bfseries\fontsize{15}{18}\selectfont\color{ink}\textcolor{green}{#1}\hspace{.55em}#2\par}}
+\newcommand{\subhead}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{12}{14.6}\selectfont\color{green}#1\par}\vspace{-2pt}}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcommand{\tint}[1]{\par\vspace{1.5pt}{\setlength{\fboxsep}{7.5pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\color{ink}$\displaystyle #1$}}}\par\vspace{1.5pt}}
+\newcommand{\shout}[1]{\par\vspace{1.5pt}{\setlength{\fboxsep}{7.5pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\small\ttfamily #1}}}\par}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{6.3pt}
+\setlength\emergencystretch{1.8em}
+\newcommand{\bodytype}{\fontsize{11.15}{14.6}\selectfont
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dt}{\,dt}
+\newcommand{\du}{\,du}
+\newcommand{\dy}{\,dy}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\fr}[1]{\lbrace#1\rbrace}
+\newcommand{\pagehead}[3]{\newpage\markright{#2}\heading{#1}{#3}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\proofend}{\hfill\(\square\)}
+\newcommand{\nextpart}[3]{\newpage\markright{#2}\pdfbookmark[2]{#3}{part#1}{\sffamily\bfseries\fontsize{17.2}{20.8}\selectfont\color{ink}\textcolor{green}{#1}\hspace{.55em}#3\par}\vspace{4pt}}
+\title{Moving sieve boundaries and the mean square of the Riemann zeta function}
+\author{Pauli Rikula}
+\date{21 December 2026}
+\begin{document}
+\color{main}\bodytype
+\markright{RESULTS}\pdfbookmark[1]{Results}{results}
+{\sffamily\bfseries\fontsize{23.8}{26.8}\selectfont\color{ink}\raggedright
+Moving sieve boundaries and the mean square of the Riemann zeta function\par}
+{\large\textbf{Pauli Rikula}}\enspace {\sffamily\color{ash}Independent researcher}\hfill
+{\smallhdr\color{green}VERSION 2}\par
+\medskip
+\key{Abstract.}
+Two independent walkers arrive at the same odd vertex of a divisibility graph. We ask whether each incoming edge survives the first step of a prime sieve. The difference between the square roots of two joint meeting probabilities, measured in units of one edge, gives one binary digit. Reading that digit at different graph sizes recovers the fractional part. We show how the logarithm in the critical-line mean square of the Riemann zeta function arises by counting when new origins become available. On a common interval of graph sizes from $X$ to $2X$, the two signals each have weighted Fourier energy $T\log\min(X,T)+O(T)$ up to frequency $T$. Their mixed term is $O(T)$. On the full scale axis we count disjoint crossings and estimate the overlaps. Fourier inversion then gives the classical two-term zeta mean square with error $O(\sqrt T\log T)$ without using the zeta functional equation or a prior mean-value estimate.
+
+\firstheading{1}{What changes when the graph grows?}
+A walker arrives at 3. With twelve labels the origins we count are $1,6,9,12$. At fifteen labels we add $15$. At eighteen we add $18$. The new edges alternately survive and fail the first sieve step. Watching that balance change is enough to produce the first signal in this paper.
+
+\subhead{Why the answer contains a logarithm}
+When the graph doubles from size $X$ to $2X$, arrival 3 gains about $X/3$ possible origins. Arrival 5 gains about $X/5$. Each odd arrival $n$ gains about $X/n$. After division by the scale of the graph we are adding reciprocals. Their sum grows logarithmically.
+
+We can also count by the index $k$ of the new origin. The same boundary $x=kn$ appears at $y=k$ in the ratio $y=x/n$. When we increase the size by a fraction $d$, the boundary is crossed for $k/(1+d)\le y<k$. The density of rows gives this interval weight $d/k$, as Sections 5 and 6 show.
+\begin{center}
+\setlength{\unitlength}{0.965pt}
+\begin{picture}(430,63)
+ \color{ash}\sffamily\small
+ \put(13,20){\color{soft}\rule{386pt}{0.75pt}}
+ \multiput(13,17)(100,0){5}{\rule{0.6pt}{8pt}}
+ \put(13,3){\makebox(0,10){0}}\put(113,3){\makebox(0,10){1}}
+ \put(213,3){\makebox(0,10){2}}\put(313,3){\makebox(0,10){3}}
+ \put(413,3){\makebox(0,10){4}}
+ \put(93,26){\color{green}\rule{19.3pt}{7pt}}\put(173,26){\color{green}\rule{38.6pt}{7pt}}
+ \put(253,26){\color{green}\rule{57.9pt}{7pt}}\put(333,26){\color{green}\rule{77.2pt}{7pt}}
+ \put(13,43){\makebox(0,10)[l]{Weight}}
+ \put(103,43){\makebox(0,10){$1/4$}}\put(193,43){\makebox(0,10){$1/8$}}
+ \put(283,43){\makebox(0,10){$1/12$}}\put(373,43){\makebox(0,10){$1/16$}}
+\end{picture}\par
+{\small\color{ash}Crossings at $d=1/4$. The intervals widen while their weights decrease.}
+\end{center}
+\key{What the two results say.} Theorem 1 measures how much of this logarithm a finite graph can exhibit. Theorem 2 uses the full scale axis. It recovers the classical formula for the integral of $|\zeta(1/2+\ii t)|^2$ up to height $T$, including its linear term. The leading law is due to Hardy and Littlewood~\cite{HardyLittlewood1916}. The precision reached here is classical~\cite{Ingham1928,Atkinson1949}. An average of this kind cannot locate individual zeros.
+
+\pagehead{2}{THE MEASUREMENT}{A digit from the possible origins}
+On labels $1,\ldots,N$, draw an arrow $i\to j$ for every strict divisor $i$ of $j$. For the walk, forget directions. For the sieve, retain them. Keep every hub arrow from 1. Row 2 claims its targets, deleting arrows from later rows to those targets~\cite{Rikula2026}. Stop the pruning here.
+
+Start two independent simple walks in stationarity on the original undirected graph. Write $L_N$ for the sum of the vertex degrees. A prescribed oriented step from $i$ has probability $(\deg i/L_N)/\deg i=1/L_N$. For an odd arrival $3\le n\le N$, index the selected origins by $1\le k\le m=\lfloor N/n\rfloor$. They are
+\[
+                 1,\ 2n,\ 3n,\ \ldots,\ mn.
+\]
+The rule includes the hub and the reverse traversals of row $n$. It excludes all other proper divisors. We ask about the sieve status of the underlying arrow. An even $k$ gives a deleted arrow and an odd $k$ gives a retained one. Thus $R=\lceil m/2\rceil$ origins are retained and $D=\lfloor m/2\rfloor$ deleted.
+
+\subhead{Why take square roots?}
+Let $q_{RR}$ and $q_{DD}$ be the joint probabilities that the walks meet at this $n$, both using eligible origins, with both reports retained or both deleted. Independence gives $q_{RR}=(R/L_N)^2$ and $q_{DD}=(D/L_N)^2$. Hence
+\tint{L_N(\sqrt{q_{RR}}-\sqrt{q_{DD}})=R-D=b(N/n),\qquad
+ b(y)=\lfloor y\rfloor-2\lfloor y/2\rfloor.}
+Pair each deleted origin with its predecessor. If both walkers must come from the unpaired origin, the probability is $b(N/n)^2/L_N^2$. The same bit is the excess of matching over differing ordered reports, since $R^2+D^2-2RD=(R-D)^2=b(N/n)$. For $N=12$ one can enumerate the histories.
+\begin{center}
+\begin{tabular}{@{}cllrrr@{}}
+\toprule
+Arrival & Retained & Deleted & Same & Different & Bit\\\midrule
+3 & $1,9$ & $6,12$ & 8 & 8 & 0\\
+5 & $1$ & $10$ & 2 & 2 & 0\\
+$7,9,11$ (each) & $1$ & none & 1 & 0 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+The origin filter matters. Removing the hub changes the squared excess to $(R-D-1)^2=1-b(N/n)$. No phase has been assigned to a walker.
+
+\subhead{Reading the other digits}
+Put $f(y)=y-\lfloor y\rfloor$. For $y\ge0$, repeated division by two gives
+\[
+ \lfloor y\rfloor=\sum_{j\ge0}2^j b(y/2^j),\qquad
+ f(y)=\sum_{j\ge1}2^{-j} b(2^j y).
+\]
+For example, $f(12/5)=2/5$. Doubling the cutoff to 24, 48 and 96 gives bits $0,1,1$, whose weighted sum is $3/8$. The remaining error is $1/40$.
+
+The first sum terminates. The second through $J$ equals $2^{-J}\lfloor2^Jy\rfloor-\lfloor y\rfloor$, including dyadic endpoints. At $y=x/n$ the first formula needs only the graphs of sizes $\lfloor x/2^j\rfloor$, with a zero bit before $n$ enters. Thus the finite experiment uses $x/n$ and observed bits to recover $f$. Only $b$ itself is the direct root in edge units.
+
+
+\pagehead{3}{FINITE GRAPHS}{Follow one arrival as the graph doubles}
+\key{The question.} If the graph can only grow to a finite size, how much of the logarithm can we measure? First keep track of the arrivals one at a time. Then add their contributions.
+
+\subhead{3.1 \quad What a row records}
+Start at $X=12$. Vary the real cutoff $x$ from 12 up to, but excluding, 24. At each $x$ the graph has $N=\lfloor x\rfloor$ labels. The row at 3 changes exactly when a new multiple of 3 enters. Here $R$ and $D$ count the selected retained and deleted origins from Section 2.
+\begin{center}
+\begin{tabular}{@{}llrrc@{}}
+\toprule
+Cutoff interval & Eligible origins at 3 & $R$ & $D$ & Bit $R-D$\\\midrule
+$12\le x<15$ & $1,6,9,12$       &2&2&0\\
+$15\le x<18$ & $1,6,9,12,15$    &3&2&1\\
+$18\le x<21$ & $1,6,9,12,15,18$ &3&3&0\\
+$21\le x<24$ & $1,6,9,12,15,18,21$ &4&3&1\\\bottomrule
+\end{tabular}
+\end{center}
+At 5 the next multiples are 15 and 20. Both rows start with a zero bit, but their fractional readings are $f(12/3)=0$ and $f(12/5)=2/5$. One bit at one size cannot distinguish those fractions. Section 2 uses observations at several sizes.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(418,124)
+\small\sffamily\color{ash}
+\put(0,83){\makebox(45,12)[l]{Row 3}}\put(0,34){\makebox(45,12)[l]{Row 5}}
+\put(44,98){\makebox(10,9){1}}\put(44,70){\makebox(10,9){0}}
+\put(44,49){\makebox(10,9){1}}\put(44,21){\makebox(10,9){0}}
+\color{soft}\linethickness{.45pt}
+\multiput(62,25)(28,0){13}{\line(0,1){85}}
+\put(62,74){\line(1,0){336}}\put(62,25){\line(1,0){336}}
+\linethickness{1.7pt}\color{green}
+\put(62,74){\line(1,0){84}}\put(146,74){\line(0,1){28}}
+\put(146,102){\line(1,0){84}}\put(230,74){\line(0,1){28}}
+\put(230,74){\line(1,0){84}}\put(314,74){\line(0,1){28}}
+\put(314,102){\line(1,0){84}}
+\color{ink}
+\put(62,25){\line(1,0){84}}\put(146,25){\line(0,1){28}}
+\put(146,53){\line(1,0){140}}\put(286,25){\line(0,1){28}}
+\put(286,25){\line(1,0){112}}
+\color{ash}
+\put(0,2){\makebox(55,10)[l]{Cutoff $x$}}
+\put(62,2){\makebox(0,10){12}}\put(146,2){\makebox(0,10){15}}
+\put(230,2){\makebox(0,10){18}}\put(286,2){\makebox(0,10){20}}
+\put(314,2){\makebox(0,10){21}}\put(398,2){\makebox(0,10){24}}
+\end{picture}\par
+{\small\color{ash}Binary readings on the original size axis. Both rows change at 15.}
+\end{center}
+The fractional signal rises between successive multiples and drops by one at a multiple. For instance $f(14/5)=4/5$ and $f(15/5)=0$. The jump is measured from the left limit $1$, since the known size $x/5$ changes continuously even while the graph stays fixed.
+
+\subhead{Why use a logarithmic clock?}
+The changes $12\to15$ and $16\to20$ both increase the size by a quarter. With $v=\log(x/X)$ they have equal length $\log(5/4)$. Every doubling occupies the same interval $0\le v<\ell$, where $\ell=\log 2$. This clock follows graph size. The walkers each take a single observed step.
+
+\nextpart{3.2}{READING THE EQUATION}{What does the integral measure?}
+Fix an integer $X\ge4$. Give every odd label $3\le n<2X$ one coordinate in a lattice with orthonormal basis $e_n$. Keep the same coordinates throughout the observation. This makes it possible to compare the same arrival at different graph sizes.
+
+\subhead{Record one signal at a time}
+Choose $g=b$ for the bit or $g=f$ for the fractional reading. The starting ratio for row $n$ is $Y_n=X/n$. At clock reading $v$ the ratio is $Y_ne^v$. Define
+\tint{H_{g,n}(v)=\frac{\ind_{[0,\ell)}(v)}{\sqrt{\delta X}}\,
+             g(Y_ne^v),\qquad \delta=\tfrac12.}
+The indicator switches the observation off outside the doubling interval. Odd labels have density $\delta$. Dividing every row by the same $\sqrt{\delta X}$ divides a sum of squares by $\delta X$. For $X=12$ an active bit therefore contributes $1/6$ to that sum. This normalization stays fixed even as the graph grows.
+
+Before $n$ enters, the bit is zero. The fractional reading is then $x/n$, supplied entirely by the known size. Both signals can be obtained without any graph larger than $2X$ by the terminating identity of Section 2.
+
+\subhead{Measure changes at frequency \texorpdfstring{$t$}{t}}
+The Fourier transform $\widehat H(t)=\int_{\R}H(v)e^{-\ii tv}\,dv$ compares a row with an oscillation of $t$ radians per unit of log size. The squared modulus measures its strength. Why multiply by $t^2$? A jump of size $\Delta$ at $v_0$ contributes $\Delta e^{-\ii tv_0}$ to $\ii t\widehat H(t)$, as integration by parts in Section 4 shows. Its squared magnitude is $|\Delta|^2$. The full square also includes interactions between jumps, the two edges of the window and any continuous change.
+
+\subhead{Add the rows and stop at frequency \texorpdfstring{$T$}{T}}
+For $T\ge2$ define the weighted energy by
+\tint{\E_g(X,T)=\int_0^T \underbrace{t^2}_{\text{changes}}\,
+              \underbrace{\sum_n|\widehat H_{g,n}(t)|^2}_{\text{strength summed over arrivals}}\dt .}
+Squaring each row before adding keeps different arrivals separate. Expanding one transform and its complex conjugate gives the equivalent formula
+\[
+ \sum_n|\widehat H_{g,n}(t)|^2
+  =\int_0^\ell\int_0^\ell e^{-\ii t(v-w)}
+      \sum_n H_{g,n}(v)\overline{H_{g,n}(w)}\,dv\,dw .
+\]
+Read the right side from the inside out. Compare the same arrival at two sizes, sum those products, then weight each pair by its log separation. The phase enters in this comparison. All the underlying probabilities remain real. The clock and frequency weight are choices we make to study the measurements.
+
+\nextpart{3.3}{THE FINITE RESULT}{How much of the logarithm survives?}
+For either signal on its own the answer is
+\tint{\E_g(X,T)=T\log\min(X,T)+O(T),\qquad g=b\ \text{or}\ f.}
+When $X$ is at least $T$, the main term is $T\log T$. When $T$ exceeds $X$, the logarithmic factor stops at $\log X$. The energy itself can still grow linearly in $T$. The error is bounded by an absolute constant times $T$ throughout both ranges.
+
+\subhead{Where the smaller cutoff comes from}
+There are about $X/n$ jumps in row $n$. Before normalization a unit jump contributes $\int_0^T |e^{-\ii tv_0}|^2\dt=T$ to its own squared term. Section 4 shows that the rows with $X/n>T$ together cost only $O(T)$. All rows remain in the measurement. The main term comes from the sum
+\[
+ \frac{2}{X}\sum_{\substack{3\le n<2X,\ n\ {\rm odd}\\ n\ge X/T}} T\,\frac Xn
+       =T\log\min(X,T)+O(T).
+\]
+The odd labels supply half the harmonic sum. The factor 2 from the normalization compensates exactly for their density.
+
+\subhead{Why the two signals have little common energy}
+At boundary $k$ the bit jumps by $(-1)^{k+1}$ and the fractional signal by $-1$. Their squares always agree. Their products alternate, leaving at most one unmatched sign per row. At $X=12$ count only $12<kn<24$ in the rows with $12/n\le T$.
+\begin{center}
+\begin{tabular}{@{}rlrr@{}}
+\toprule
+$T$ & Rows in this count & Squared jumps (each) & Products\\\midrule
+2 & Odd labels from 7 to 23 & 10 & $-4$\\
+4 & Odd labels from 3 to 23 & 15 & $-5$\\
+16 & Odd labels from 3 to 23 & 15 & $-5$\\\bottomrule
+\end{tabular}
+\end{center}
+Row 3 adds three jumps and product sum $-1$. Row 5 adds two jumps and product sum zero. This explains the change from 10 to 15. These counts omit endpoints and interactions and therefore differ from the full energy.
+
+\subhead{Theorem 1. Uniform finite mean square}
+To include both signals at once set $g=\alpha b+\beta f$ and $\mu=|\alpha|^2+|\beta|^2$ for arbitrary complex $\alpha,\beta$. Uniformly for integer $X\ge4$ and real $T\ge2$,
+\[
+ \E_g(X,T)=\mu T\log\min(X,T)+O(\mu T).
+\]
+Taking sums and differences with coefficients $1$ and $\ii$ (complex polarization) gives $\int_0^T t^2\sum_n\widehat H_{b,n}\overline{\widehat H_{f,n}}\dt=O(T)$. Thus the mixed term loses the logarithm. Section 9 gives the fraction of the full leading term captured at different graph sizes.
+
+\pagehead{4}{PROOF OF THEOREM 1}{How many jumps can a window resolve?}
+We separate rows with many jumps from rows where the individual jumps can be counted. On the first group a bound for the whole signal suffices. On the second we must also control how the jumps interact.
+
+By homogeneity take $\mu=1$, the zero case being immediate. Write $Y=X/n$ and omit the normalization from one row, $A(v)=\ind_{[0,\ell)}(v)g(Ye^v)$. For $Y>T$ Plancherel bounds $\int_0^T t^2|\widehat A(t)|^2\dt$ by $2\pi T^2\norm A_2^2\ll T^2$. There are at most $X/T$ such rows, contributing $O(T)$ after division by $\delta X$.
+
+For $1/2<Y\le T$, integration by parts on each smooth interval gives $\ii t\widehat A(t)=P(t)+B(t)$ with
+\begin{align*}
+ P(t)&=\sum_{Y<k<2Y}J_k(k/Y)^{-\ii t},\qquad J_k=\alpha(-1)^{k+1}-\beta,\\
+ B(t)&=g(Y+)-2^{-\ii t}g((2Y)-)
+             +\beta\int_0^\ell Ye^v e^{-\ii tv}\,dv .
+\end{align*}
+The one-sided values account for both endpoints. In particular the jump sum is strict. The alternating cross term gives $\sum |J_k|^2=Y+O(1)$.
+
+\key{The off-diagonal estimate.}
+We give the short-interval version of the mean-value argument in~\cite{MontgomeryVaughan1974}. Expanding $\int_0^T|P|^2\dt$, integration of distinct frequencies gives a difference of two sums of the form
+\[
+  \sum_{k\ne j}\frac{z_k\overline{z_j}}{\log(k/j)},\qquad
+  z_k=J_k k^{-\ii u},\quad u=0\text{ or }T,
+\]
+up to unit factors. By the mean value theorem $1/\log(k/j)-j/(k-j)$ lies between 0 and 1 in either order. The replacement costs $O(Y^2)$. For the remaining sum use
+\[
+ \left|\sum_{k\ne j}\frac{z_k\overline{jz_j}}{k-j}\right|
+ \le\pi\norm{z}_2\norm{(jz_j)}_2\ll Y^2 .
+\]
+Indeed $\int_0^{2\pi}\ii(v-\pi)e^{\ii mv}\,dv/(2\pi)$ equals $1/m$ for nonzero integers $m$ and vanishes at zero. Apply Cauchy--Schwarz to the two trigonometric polynomials.
+
+Thus $\norm P_{L^2(0,T)}^2=TY+O(T+Y^2)\ll TY$. The endpoints and Plancherel on the derivative give $\norm B_{L^2(0,T)}\ll\sqrt T+Y$. Including the cross term yields
+\[
+ \int_0^T t^2|\widehat A|^2\dt
+    = TY+O(T+Y^2+T\sqrt Y+\sqrt T\,Y^{3/2}).
+\]
+For these rows $X^{-1}\sum Y^p\ll1$ for $p=1/2$ and $\ll T^{p-1}$ for $p=3/2,2$, by integral comparison of $\sum n^{-p}$ starting at $\max(1,X/T)$. The total normalized error is $O(T)$. The main term is
+\[
+ 2T\sum_{\substack{3\le n<2X,\ n\ {\rm odd}\\ n\ge X/T}}\frac1n
+       =T\log\min(X,T)+O(T)
+\]
+by subtracting the even harmonic sum. This proves Theorem 1.\proofend
+
+
+\pagehead{5}{THE CONTINUOUS PROFILE}{Where the critical line enters}
+We now use all odd rows and the entire positive scale axis. For continuous compactly supported $F$ on $(0,\infty)$, the odd-label Riemann sum gives
+\[
+ \frac{1}{\delta X}\sum_{\substack{n\ge3\\ n\ {\rm odd}}} F(X/n)
+ \longrightarrow \int_0^\infty F(1/u)\du=\int_0^\infty F(y)\frac{\dy}{y^2}.
+\]
+This limit holds for a fixed test function. We take no joint limit with $T$ here. Put $v=\log y$. The weight $\dy/y^2$ becomes $e^{-v}\,dv$. To preserve squared length, put half the exponent in the signal,
+\[
+ h_g(v)=e^{-v/2}g(e^v),\qquad \int_{\R}|h_g(v)|^2\,dv=\int_0^\infty |g(y)|^2\frac{\dy}{y^2}.
+\]
+ For $g=b,f$ these functions lie in $L^1\cap L^2$, by boundedness at infinity and $g(y)=O(y)$ at zero. In particular
+\[
+ \widehat h_g(t)=\int_0^\infty g(y)y^{-s-1}\dy,\qquad s=\tfrac12+\ii t .
+\]
+The real part $1/2$ comes from the square root of the Jacobian. The phase compares scales.
+
+\subhead{From the occupied intervals to zeta}
+For $\Re s>0$, summing the integrals over $[2j-1,2j)$ gives
+\[
+ s\int_0^\infty b(y)y^{-s-1}\dy
+   =\sum_{j\ge1}\big((2j-1)^{-s}-(2j)^{-s}\big)=(1-2^{1-s})\zeta(s).
+\]
+The paired series converges locally uniformly there by integrating $s y^{-s-1}$ over each interval. Separating odd and even terms proves the identity first for $\Re s>1$, then analytic continuation gives it across the strip, with removable value $\log 2$ at $s=1$. This step function is also the reciprocal-variable version of a classical approximation function~\cite{BellemareLangloisRansford2019}.
+The second digit identity in Section 2 gives $h_f=\sum_{j\ge1}2^{-j/2} h_b(\cdot+j\ell)$ in both norms, by summability. Taking transforms gives
+\tint{\widehat h_f(t)=\frac{2^{s-1}}{1-2^{s-1}}\widehat h_b(t)
+            =-\frac{\zeta(s)}s .}
+Van der Pol used this sawtooth transform~\cite{vanDerPol1947}. Since $|2^{1-s}|=\sqrt2$ on the line, both transforms vanish exactly at the critical-line zeros. Such cancellation across sizes differs from a zero bit, which records an even row length.
+
+\subhead{Theorem 2. Classical mean square from crossings}
+With $\gamma$ Euler's constant, as $T\to\infty$ we have
+\tint{\int_0^T \left|\zeta\left(\tfrac12+\ii t\right)\right|^2\dt
+=T\log\frac{T}{2\pi}+(2\gamma-1)T+O(\sqrt T\log T).}
+Divide by $T$ to see that the average squared magnitude grows like $\log T$. For $h=h_f$ we derive the known local expansion~\cite{BBLS2005,BBLS2003} of $D(a)=\norm{h(\cdot+a)-h}_2^2$ from crossings, then recover the sharp frequency cutoff.
+
+
+\pagehead{6}{DISJOINT CROSSINGS}{The exact part of the count}
+A small shift in log size multiplies the original size by $e^a$. Most rows move a little. A row that crosses an integer resets from near one to near zero. We count those resets explicitly.
+
+Write $A_0=\norm h_2^2=\int_0^\infty f(y)^2\dy/y^2$. The value $A_0=\log(2\pi)-\gamma$ follows directly. The interval $(0,1)$ contributes 1. Integrating $(1-n/y)^2$ over $[n,n+1]$ for $1\le n\le M$ gives in total, including the first interval,
+\[
+ 2+2M-H_{M+1}-2M\log(M+1)+2\log(M!),\qquad
+ H_m=\sum_{k=1}^m 1/k .
+\]
+Use Stirling's formula and $H_m=\log m+\gamma+O(1/m)$.
+
+Since $D$ is even take $a>0$, $\lambda=e^a=1+d$ and $0<d\le1/2$. Expanding both squares and changing variables gives
+\[
+ J(d):=\int_0^\infty (f(\lambda y)-f(y))^2\frac{\dy}{y^2}
+       =\sqrt\lambda D(a)+(\sqrt\lambda-1)^2 A_0 .
+\]
+Put $K=\lfloor1/d\rfloor$. On $0<y<K$ the difference is
+\[
+             d y-\sum_{k=1}^K\ind_{[k/\lambda,k)}(y).
+\]
+Indeed $\lambda K\le K+1$ and $k\le(k+1)/\lambda$ when $dk\le1$. Changes at single endpoints do not affect the integral. The indicators have disjoint interiors. Their squares integrate to $d/k$ each, while the cross term for each interval integrates to $-2d\log\lambda$. Consequently the part through $K$ is exactly
+\tint{J_K(d)=d^2 K+dH_K-2dK\log(1+d).}
+For $d=1/10$ the first three contributions are $0.1$, $0.2928968\ldots$ and $-0.1906203\ldots$. Direct partition at both sets of discontinuities gives the following strict bounds. Section 9 specifies the rational checks.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$d$ & $K$ & Lower bound for $J_K$ & Upper bound for $J_K$\\\midrule
+$1/10$ & 10 & 0.202276465788 & 0.202276465789\\
+$1/100$ & 100 & 0.041973113470 & 0.041973113471\\\bottomrule
+\end{tabular}
+\end{center}
+\key{The leading term already follows.}
+The omitted integral is at most $1/K$. Thus $D(a)=|a|\log(1/|a|)+O(|a|)$. For the leading mean square alone one can pass directly to the fixed smooth test in Section 8. To distinguish two terms of order $T\log T$ and $T$ we need the contribution from $y>K$ more accurately.
+
+
+\pagehead{7}{OVERLAPPING CROSSINGS}{What happens after the first overlap?}
+Beyond $K$ several boundaries may be crossed at once. We can still follow the fractional remainder after removing the integer part. After changing variables, only two possible values of the difference remain.
+
+Set $x=1/d$, $\varepsilon=dK\in[1-d,1]$ and $u=d\,y$ (the product of $d$ and $y$). Write $z=f(u)$, $p=f(xu)$ and $q=f((x+1)u)$. The difference $q-p$ equals $z$ when $p+z<1$ and $z-1$ otherwise. In either case
+\[
+  (q-p)^2=z(1-z)+(1-2z)(p-q).
+\]
+Thus $(J-J_K)/d$ splits into a mean integral $M$ and an oscillatory integral $E$,
+\[
+ M=\int_\varepsilon^\infty \frac{z(1-z)}{u^2}\du,\qquad
+ E=\int_\varepsilon^\infty w(u)(p-q)\du,\qquad w(u)=\frac{1-2z}{u^2}.
+\]
+\key{Mean.} The part up to 1 is $\log(1/\varepsilon)+\varepsilon-1$. Each unit interval starting at the integer $n\ge1$ contributes $(2n+1)\log(1+1/n)-2$. The sum through $n=m$ is $(2m+1)\log(m+1)-2\log(m!)-2m$, tending to $2-\log(2\pi)$ by Stirling. Hence $M=\log(1/\varepsilon)+\varepsilon+1-\log(2\pi)$.
+
+\key{Cancellation at integer endpoints.} Put $B(v)=(f(v)^2-f(v)+1/6)/2$. It is continuous, periodic, has mean zero and derivative $f(v)-1/2$ almost everywhere. A primitive of $p-q$ is
+\[
+ P(u)=B(xu)/x-B((x+1)u)/(x+1).
+\]
+At every integer $n$ the two values of $B$ agree, so $P(n)=O(x^{-2})$. Also $x\varepsilon=K$ and $1-\varepsilon\le1/x$. Periodicity and the Lipschitz bound give $P(\varepsilon)=O(x^{-2})$. Since $B$ has a bounded periodic primitive, $P$ has a primitive of uniform size $O(x^{-2})$ as well.
+
+Integrate $wP'$ by parts on each unit interval, starting with the possibly partial one. The first boundary sum is $O(x^{-2})$ by the endpoint bounds. Integrate the remaining $w'P$ by parts once more. Both its boundary sum and the integral with $w''$ are $O(x^{-2})$, since on $[n,n+1]$ the one-sided traces of $w,w'$ and the integral of $|w''|$ are $O(n^{-2})$ for $n\ge1$. On $[\varepsilon,1]$ they are bounded since $\varepsilon\ge1/2$. This proves $E=O(d^2)$.
+
+\key{Combining the two regions.} Use $H_K=\log K+\gamma+1/(2K)+O(K^{-2})$. Then
+\[
+ J_K/d=H_K-\varepsilon+\varepsilon d+O(d^2),\quad
+ J=d\left(\log(1/d)+1-A_0+\tfrac32 d+O(d^2)\right).
+\]
+Here $\log K+\log(1/\varepsilon)=\log(1/d)$, and $1/(2K)+\varepsilon d=d(1/(2\varepsilon)+\varepsilon)=3d/2+O(d^2)$. Using $e^{-a/2}d=a+O(a^3)$ and $\log d=\log a+a/2+O(a^2)$, for $r=|a|\to0$ we get
+\tint{D(a)=r\big(\log(1/r)+1-A_0\big)+(1-A_0/4)r^2+O(r^3\log(2/r)).}
+
+
+\pagehead{8}{FOURIER INVERSION}{From shifts to a frequency cutoff}
+Sections 6 and 7 measure how far the signal moves under a small shift. We now turn that information into a statement about frequencies. A translation by $a$ multiplies the transform by $e^{\ii at}$. Squaring its difference from 1 gives $2(1-\cos(at))$. Thus Plancherel gives $D(a)=\pi^{-1}\int_{\R}(1-\cos(at))|\widehat h(t)|^2\dt$. Here and below the value at $a=0$ is obtained by continuity.
+
+\subhead{8.1 \quad Recovering a weighted integral}
+A smooth function $\phi$ lets us count a band of frequencies while avoiding a sudden cutoff. We need the factor $t^2$ because $|\widehat h|^2=|\zeta(1/2+\ii t)|^2/(t^2+1/4)$. Differentiating twice in the shift variable produces that factor. We put the derivatives on the smooth test function.
+
+For real even $\phi\in C_c^\infty(\R)$ let $k(y)=(2\pi)^{-1}\int_{\R}\phi(u)e^{\ii uy}\du$. Then
+\[
+ \int_{\R} \phi(t/T)F(t)\dt
+   =\pi T^2\int_{\R} D(y/T)k''(y)\dy,\qquad F(t)=t^2|\widehat h(t)|^2.
+\]
+Indeed $\int(1-\cos(uy))k''(y)\dy=u^2\phi(u)$ by parts. For a fixed test function the first estimate in Section 6 already explains the logarithm. At $a=y/T$ it reads
+\[
+ D(y/T)=\frac{|y|}{T}\log T+
+ O\left(\frac{|y|}{T}\big(1+\big|\log |y|\big|\big)\right)
+\]
+for $0<|y|\le cT$ with $c$ small and fixed. The rest contributes negligibly because $D$ is bounded and $k''$ decays faster than any power. Integrating the first term uses $\int |y|k''(y)\dy=2k(0)=\pi^{-1}\int\phi$. Thus
+\[
+ \int_{\R}\phi(t/T)F(t)\dt=T\log T\int_{\R}\phi(u)\du+O_\phi(T).
+\]
+Fixed smooth upper and lower bounds on the interval, with integrals arbitrarily close to its length, suffice for the leading asymptotic by positivity. To recover the linear term we must narrow the gap between the bounds as $T$ grows.
+
+\key{Identify the linear term.}
+Put $G(t)=\log|t|+2\gamma-\log(2\pi)$. Replacing $|\widehat h|^2$ by $G(t)/t^2$ gives $D_G(a)=|a|(\log(1/|a|)+1-A_0)$. To verify the constant, integrate the identity $u^{-1-\nu}=\int_0^\infty v^\nu e^{-uv}dv/\Gamma(1+\nu)$ against $1-\cos u$. After exchanging the nonnegative integrals the inner integral is $1/(v(1+v^2))$, so the beta integral gives
+\[
+ C(\nu)=\int_0^\infty\frac{1-\cos u}{u^{1+\nu}}\du
+  =\frac{\pi}{2\Gamma(1+\nu)\sin(\pi\nu/2)},\quad 0<\nu<2.
+\]
+Thus $C(1)=\pi/2$ and $-C'(1)=(1-\gamma)\pi/2$ by $\Gamma'(1)=-\gamma$ and the gamma recurrence. Differentiation is dominated near 1. Substitute $u=|at|$. Fubini in the test identity for $G$ follows from $1-\cos v\le\min(2,v^2/2)$ and rapid decay.
+
+It follows that the term linear in $|a|$ in Section 7 fixes the constant in $G$. The remaining quadratic term can be integrated exactly. We still have to justify using a sharp cutoff in place of a fixed smooth weight.
+
+\nextpart{8.2}{THE SHARP CUTOFF}{Removing the smooth weight}
+We want every frequency up to $T$ to count once and every higher frequency to count zero times. Two smooth weights suffice. One rounds the edge of a slightly shorter interval, the other rounds the edge of a slightly longer one. Since $F$ is nonnegative, the desired integral lies between the two weighted integrals.
+
+\subhead{Keep the transition narrow}
+For $T\ge16$ let $\eta=T^{-1/2}$ and fix $\rho$ independently of $T$, even, nonnegative, smooth, supported on $[-1,1]$, of integral 1. Put $R_\pm=1\pm\eta$ and
+\[
+ \phi_\pm=\ind_{[-R_\pm,R_\pm]}*\big(\eta^{-1}\rho(\cdot/\eta)\big),\qquad
+ k_\pm(y)=\frac{\sin(R_\pm y)}{\pi y}\widehat\rho(\eta y).
+\]
+Convolution here averages shifts by at most $\eta$. Thus $\phi_-\le\ind_{[-1,1]}\le\phi_+$, with possible differences only where $1-2\eta\le |u|\le1+2\eta$. For either kernel, $|k''(y)|\ll_m(1+|y|)^{-1}(1+\eta|y|)^{-m}$ by differentiation.
+\subhead{Control the remaining terms}
+Apply the identity in Section 8.1 to $F-G$. The quadratic term of $D-D_G$ contributes
+\[
+ \pi(1-A_0/4)\int_{\R} y^2 k''(y)\dy=2\pi(1-A_0/4)\phi(0)=O(1)
+\]
+by integrating twice by parts. After subtracting it, the remainder in $D-D_G$ is globally $O(r^3\log(2+1/r))$ by boundedness of $D$ away from zero. Its cost is at most a constant times
+\[
+ T^{-1}\int_0^\infty \frac{y^3\log(2+T/y)}{(1+y)(1+\eta y)^5}\dy
+    \ll T^{-1}\eta^{-3}\log T
+\]
+by splitting at 1 and scaling the upper part. The transition width in the original frequency is of order $\eta T=\sqrt T$. Our choice of $\eta$ balances this last error against the cost of the boundary strips.
+
+\subhead{Return to the mean square}
+Positivity gives
+\[
+ \int_{\R}\phi_-(t/T)F(t)\dt\ \le\ \int_{-T}^T F(t)\dt\ \le\
+ \int_{\R}\phi_+(t/T)F(t)\dt.
+\]
+Replace the outer terms by the corresponding integrals of $G$ at cost $O(\sqrt T\log T)$. These differ from its sharp integral by $O(\eta T\log T)$ in the two boundary strips. Halve by evenness and restore $|\zeta|^2=F+|\widehat h|^2/4$ at cost $O(1)$. Finally
+\[
+ \int_0^T G(t)\dt=T\log(T/(2\pi))+(2\gamma-1)T
+\]
+since $\int_0^T\log t\dt=T\log T-T$. This proves Theorem 2.\proofend
+
+
+\pagehead{9}{INTERPRETATION AND CHECKS}{What the experiment explains}
+\subhead{How large must the graph be?}
+For either signal, divide Theorem 1 by $T\log T$. The ratio differs from $\log\min(X,T)/\log T$ by $O(1/\log T)$. For $X=\lceil T^\theta\rceil$ with fixed $\theta>0$ the limit is $\min(\theta,1)$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Graph scale before rounding & $T^{1/4}$ & $\sqrt T$ & $T^{3/4}$ & $T/\log T$ \\\midrule
+Limiting share of $T\log T$ & 25\% & 50\% & 75\% & 100\%\\\bottomrule
+\end{tabular}
+\end{center}
+The full leading coefficient occurs exactly when $\log\min(X,T)/\log T\to1$. This only compares integrated energies. Theorem 1 gives no pointwise estimate for zeta or the linear term in Theorem 2.
+\subhead{Why the two calculations agree}
+The finite proof fixes the arrival $n$ and counts about $X/n$ jumps. The continuum proof fixes the index $k$ and finds a weight $d/k$ until the crossings overlap. Both harmonic sums count the same boundaries $x=kn$.
+
+The leading term records the jump sizes. The linear term also uses the continuous change of the fractional part and the correlation after the crossings overlap.
+
+\subhead{Relation to earlier proofs}
+The finite estimate uses the Dirichlet polynomial method of Montgomery and Vaughan~\cite[Corollaries 2--3]{MontgomeryVaughan1974}. Their equations (1.13)--(1.14) give the leading zeta law with $O(T)$ error directly. In the continuum our $D$ equals
+\[
+  2A(1)-2e^{-a/2}A(e^a),\qquad
+  A(\lambda)=\int_0^\infty f(y)f(\lambda y)\frac{\dy}{y^2}.
+\]
+In particular~\cite[Proposition 98]{BBLS2003} at the rational $1/1$ gives the expansion in Section 7 after this change of variable. Counting crossings supplies a direct proof in this special case. For a probability interpretation, $|\widehat h|^2/(2\pi A_0)$ is a density with characteristic function $1-D(a)/(2A_0)$. Pitman's theorem~\cite[Theorem 5]{Pitman1968} also converts the leading cusp to a tail law. Section 8 retains the next term by quantitative smoothing. We claim no priority for the known step function, transform, local expansion or zeta estimate.
+
+\subhead{Reproducibility and limits}
+The \href{https://github.com/kummahiih/Probability-root-prime-sieve/tree/19b1a7071dc4aa542197787511c8ec9dc003402d}{verification snapshot} at \texttt{19b1a7071dc4} contains \texttt{verify\_sieve\_mean\_square.py}. It enumerates 992 odd rows through $N=64$, checks 310 doubling prefixes and compares the two diagonal counts and the mixed count on 145 windows. For Section 6 it partitions at the discontinuities of both floors and encloses $\log q$ by 24 odd powers of $(q-1)/(q+1)$ with a geometric tail. A deliberate extension to $K+1$ at $d=1/10$ fails, as it should. The \href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/lean/LatticeFiltration/Sieve/MeanSquare.lean}{Lean file} proves integer row and finite digit identities. The estimates, transforms and asymptotics are mathematical arguments outside the replay.
+
+\subhead{Authorship and tools}
+The research question and the ordered sieve come from Pauli Rikula's project. OpenAI's ChatGPT and Codex assisted substantially with the derivations, literature study, manuscript, software and checks.
+
+
+\newpage\markright{REFERENCES}\pdfbookmark[1]{References}{refs}
+\label{last}
+\begingroup\fontsize{10.5}{13.5}\selectfont
+\renewcommand{\refname}{\sffamily\color{ink}References}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{5pt}
+\bibitem{HardyLittlewood1916} G. H. Hardy and J. E. Littlewood.
+Contributions to the theory of the Riemann zeta-function and the theory of the distribution of primes. \emph{Acta Mathematica} \textbf{41} (1916), 119--196.
+\doi{10.1007/BF02422942}. See Section 2.41.
+\bibitem{Ingham1928} A. E. Ingham.
+Mean-value theorems in the theory of the Riemann zeta-function. \emph{Proceedings of the London Mathematical Society} (2) \textbf{27} (1928), 273--300.
+\doi{10.1112/plms/s2-27.1.273}. See Theorem A$'$, p.~294.
+\bibitem{Atkinson1949} F. V. Atkinson.
+The mean-value of the Riemann zeta function.
+\emph{Acta Mathematica} \textbf{81} (1949), 353--376.
+\doi{10.1007/BF02395027}. See the historical account on pp.~353--354.
+\bibitem{MontgomeryVaughan1974} H. L. Montgomery and R. C. Vaughan.
+Hilbert's inequality. \emph{Journal of the London Mathematical Society} (2) \textbf{8} (1974), 73--82.
+\doi{10.1112/jlms/s2-8.1.73}.
+\bibitem{BellemareLangloisRansford2019} H. Bellemare, Y. Langlois and T. Ransford.
+A positivity conjecture related to the Riemann zeta function.
+\emph{American Mathematical Monthly} \textbf{126} (2019), 891--904.
+\doi{10.1080/00029890.2019.1651165}. See also \href{https://arxiv.org/abs/2011.02847}{arXiv:2011.02847}, (1) and Lemma 5.
+\bibitem{vanDerPol1947} B. van der Pol.
+An electro-mechanical investigation of the Riemann zeta function in the critical strip.
+\emph{Bulletin of the American Mathematical Society} \textbf{53} (1947), 976--981.
+\doi{10.1090/S0002-9904-1947-08920-5}. See (9)--(11).
+\bibitem{BBLS2005} L. B\'aez-Duarte, M. Balazard, B. Landreau and \'E. Saias.
+\'Etude de l'autocorr\'elation multiplicative de la fonction ``partie fractionnaire''.
+\emph{Ramanujan Journal} \textbf{9} (2005), 215--240.
+\doi{10.1007/s11139-005-0834-4}.
+\bibitem{BBLS2003} L. B\'aez-Duarte, M. Balazard, B. Landreau and \'E. Saias.
+Sur l'autocorr\'elation multiplicative de la fonction ``partie fractionnaire''.
+\href{https://arxiv.org/abs/math/0306251}{arXiv:math/0306251} (2003). Proposition numbers refer to this document, especially 84--87 and 98.
+\bibitem{Rikula2026} P. Rikula. Reconstructing ordered prime sieves from stationary random-walk agreements. \emph{certXiv Journal of Certified and Reproducible Science} \textbf{1} (2026).
+\href{https://certxiv.org/abs/certxiv:2612.00128v3}{certXiv:2612.00128v3}.
+\bibitem{Pitman1968} E. J. G. Pitman.
+On the behaviour of the characteristic function of a probability distribution in the neighbourhood of the origin.
+\emph{Journal of the Australian Mathematical Society} \textbf{8} (1968), 423--443.
+\doi{10.1017/S1446788700006121}.
+\end{thebibliography}
+\endgroup
+\subhead{Project context}
+The \href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/cb4ebc39f2782a7c7591a8946c84aaddb6109d81/doc/sieve-origin-spectrum.md}{earlier chapter on origin reports} develops the root experiment and the leading-order crossing calculation. The present paper gives the common finite window estimate and follows the overlap term through the sharp two-term mean square. All arguments needed here are included above.
+
+\end{document}
