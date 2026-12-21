@@ -12,6 +12,12 @@
 
 [Finite reconstruction claim](https://certxiv.org/abs/certxiv:2612.00135v2#claim-walker-reconstruction) · [Score characterization](https://certxiv.org/abs/certxiv:2612.00135v2#claim-unique-report-score) · [Root transform](https://certxiv.org/abs/certxiv:2612.00135v2#claim-conditional-root-transform) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Review of v1](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review)
 
+## What certXiv verified
+
+Version 2 earned **TCB-0** on 21 December 2026. The [journal replay report](https://certxiv.org/objects/verifications/job-02e2a0f6b1ba/FYKODVEZEEMGTO2RGHS4YF2MG2/report.json) records a Lean 4.34.0 kernel check of 16 theorems and successful runs of both Python scripts at commit [99c90872e7](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5).
+
+The final step of [the finite proof](lean/LatticeFiltration/Sieve/MeanSquare.lean) combines two declarations with individual verification records. [readBits_eq](https://certxiv.org/abs/certxiv:2612.00135v2#claim-readBits_eq) converts the observed bits into the recursive binary expansion. [unpack_eq](https://certxiv.org/abs/certxiv:2612.00135v2#claim-unpack_eq) recovers the integer under the stated size bound. The [author's reconstruction passage](https://certxiv.org/abs/certxiv:2612.00135v2#claim-walker-reconstruction) is listed separately with paper-level evidence. The score characterization for arbitrary numbers of walkers, the limiting transform and both mean-square estimates have written proofs.
+
 ## What does the setup contribute?
 
 The [earlier paper](https://certxiv.org/abs/certxiv:2612.00128v3) asks how far pruning has progressed, given the meeting locations. Here the walkers stay on the original graph. A recorder selects eligible steps and reports which would survive the first sieve step. The observer sees the arrival and reports, while the origin labels remain hidden.
