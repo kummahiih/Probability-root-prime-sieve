@@ -26,6 +26,10 @@ The [publication repository](https://github.com/kummahiih/Probability-root-prime
 
 Pauli Rikula proposed the probability-root interpretation in Section 2, proofread parts of the manuscript and checked whether the references appeared in the PDF. OpenAI's ChatGPT and Codex developed the remaining mathematical arguments, wrote the proofs, reviewed the literature, drafted the manuscript, wrote the software and ran the computational checks.
 
+## Revision summary
+
+We characterize the unique normalized symmetric report score with bounded row totals for any fixed number of walkers. We prove a uniform error bound for the transform of a finite probability root and distinguish it from the sum of row energies. We expand the one-row estimate, crossing argument and smoothing lemma, identify the earlier results used for comparison, reconcile the verifier snapshots and supply a standalone Lean proof of finite two-walker reconstruction.
+
 ## Author review
 
-Review the authorship statement on page 16. The PDF has 17 pages. The link on page 1 opens the ten references on page 17. This package is for a revision of the existing article. The author chooses the licence, reviews any agreements and decides whether to publish the revision on [certXiv](https://certxiv.org/account).
+Review the authorship statement on page 17. The PDF has 18 pages. The link on page 1 opens the twelve references on page 18. This package is for a revision of the existing article. The existing licence carries over. The author reviews the agreement and decides whether to publish the revision on [certXiv](https://certxiv.org/account).
