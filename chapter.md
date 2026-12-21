@@ -1,8 +1,8 @@
 # CXCIII — Why does the zeta mean square grow like T log T?
 
-[Ordered sieve](https://github.com/kummahiih/python-lattice-filtration-equations/blob/main/doc/sieve-family.md) · [Paper and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [Revised PDF](sieve-mean-square.pdf) · [Literature study](literature.md)
+[Ordered sieve](https://github.com/kummahiih/python-lattice-filtration-equations/blob/main/doc/sieve-family.md) · [Paper and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [Local PDF](sieve-mean-square.pdf) · [Literature study](literature.md)
 
-[Published certXiv v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Public review of v1](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review) · [Research repository](https://github.com/kummahiih/python-lattice-filtration-equations)
+[certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Research repository](https://github.com/kummahiih/python-lattice-filtration-equations)
 
 ## 1. What changes when the graph grows?
 
