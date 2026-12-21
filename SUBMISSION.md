@@ -7,9 +7,10 @@
 | Affiliation | Independent researcher |
 | Subject | Number theory (math.NT) |
 | Article type | Research article |
-| Draft | Version 2, 21 December 2026 |
+| Published record | [certXiv:2612.00135v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [review](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review) |
+| Draft | Revision for v2, 21 December 2026 |
 | Public source repository | https://github.com/kummahiih/Probability-root-prime-sieve |
-| Requested check | Reproducible code (TCB-2) for the finite computations |
+| Formal result for consideration | `Sieve.MeanSquare.walker_reconstruction` (Section 2, restated in Section 9.1) |
 | Abstract | [abstract.txt](abstract.txt) |
 | Typeset manuscript | [sieve-mean-square.pdf](sieve-mean-square.pdf) |
 | Matching source | [sieve-mean-square.tex](sieve-mean-square.tex) |
@@ -17,12 +18,14 @@
 
 ## Scope of verification
 
-The verifier enumerates graph histories, reconstructs the measurements, checks finite crossing counts and bounds six truncated integrals. The manuscript proves the two analytic theorems. Section 9 describes the use of AI assistance. All ten references are linked in the PDF and embedded in its source.
+The [standalone Lean project](https://github.com/kummahiih/Probability-root-prime-sieve/tree/030d89896b246a3d94a23a2975e74e39d0cee950/lean) is a candidate for kernel verification (TCB-0) of the finite reconstruction theorem. It checks which origins are eligible, which reports survive, the ordered pair counts, integer square roots and recovery of the row length. The two Python scripts run separately. Neither the formal project nor the scripts prove stationarity, the histogram limit, the Fourier estimates or the zeta mean square. These arguments appear in the manuscript.
+
+The [publication repository](https://github.com/kummahiih/Probability-root-prime-sieve) supplies `certxiv.json`, `CLAIM_MAP.md`, both Python scripts and the `lean/` directory. Use a public revision containing all these files for journal replay. The formal project alone is pinned separately for reference. Journal verification of the new version is pending.
 
 ## Authorship and tools
 
 Pauli Rikula proposed the probability-root interpretation in Section 2, proofread parts of the manuscript and checked whether the references appeared in the PDF. OpenAI's ChatGPT and Codex developed the remaining mathematical arguments, wrote the proofs, reviewed the literature, drafted the manuscript, wrote the software and ran the computational checks.
 
-## Before submitting
+## Author review
 
-Review the exact files and the authorship statement on page 12. The PDF has 13 pages. The link on page 1 opens the ten references on page 13. The [certXiv submission form](https://certxiv.org/submit) takes the repository root above. Use the individual PDF and source files after extracting the archive. The author chooses the publication licence and approves the submission agreement on certXiv. This draft number is local to the manuscript.
+Review the authorship statement on page 16. The PDF has 17 pages. The link on page 1 opens the ten references on page 17. This package is for a revision of the existing article. The author chooses the licence, reviews any agreements and decides whether to publish the revision on [certXiv](https://certxiv.org/account).

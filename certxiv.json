@@ -1,1 +1,7 @@
-{"checks":[{"run":"verify_sieve_mean_square.py"}]}
+{
+  "checks": [
+    {"run": "verify_sieve_mean_square.py"},
+    {"run": "check_sieve_revision.py"}
+  ],
+  "lean": ["lean"]
+}
