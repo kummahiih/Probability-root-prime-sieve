@@ -1,7 +1,8 @@
 {
   "checks": [
     {"run": "verify_sieve_mean_square.py"},
-    {"run": "check_sieve_revision.py"}
+    {"run": "check_sieve_revision.py"},
+    {"run": "check_autocorrelation.py"}
   ],
   "lean": ["lean"]
 }

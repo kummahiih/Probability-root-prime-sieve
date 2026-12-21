@@ -7,10 +7,10 @@
 | Affiliation | Independent researcher |
 | Subject | Number theory (math.NT) |
 | Article type | Research article |
-| Published record | [certXiv:2612.00135v1](https://certxiv.org/abs/certxiv:2612.00135v1) · [review](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review) |
-| Draft | Revision for v2, 21 December 2026 |
+| Published record | [certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [review](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) |
+| Draft | Revision for v3, 21 December 2026 |
 | Public source repository | https://github.com/kummahiih/Probability-root-prime-sieve |
-| Formal result for consideration | `Sieve.MeanSquare.walker_reconstruction` (Section 2, restated in Section 9.1) |
+| Formal result for consideration | `Sieve.MeanSquare.walker_reconstruction` (Section 2, restated in Section 9.2) |
 | Abstract | [abstract.txt](abstract.txt) |
 | Typeset manuscript | [sieve-mean-square.pdf](sieve-mean-square.pdf) |
 | Matching source | [sieve-mean-square.tex](sieve-mean-square.tex) |
@@ -18,9 +18,9 @@
 
 ## Scope of verification
 
-The [standalone Lean project](https://github.com/kummahiih/Probability-root-prime-sieve/tree/030d89896b246a3d94a23a2975e74e39d0cee950/lean) is a candidate for kernel verification (TCB-0) of the finite reconstruction theorem. It checks which origins are eligible, which reports survive, the ordered pair counts, integer square roots and recovery of the row length. The two Python scripts run separately. Neither the formal project nor the scripts prove stationarity, the histogram limit, the Fourier estimates or the zeta mean square. These arguments appear in the manuscript.
+The [Lean project replayed for v2](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5/lean) proves finite reconstruction from the reports of two walkers. The [journal report](https://certxiv.org/objects/verifications/job-02e2a0f6b1ba/FYKODVEZEEMGTO2RGHS4YF2MG2/report.json) records 16 inspected names and 15 verified declarations, including `readBits_eq` and `unpack_eq`. The final theorem composes these steps. The [author's combined claim](https://certxiv.org/abs/certxiv:2612.00135v2#claim-walker-reconstruction) has paper-level evidence.
 
-The [publication repository](https://github.com/kummahiih/Probability-root-prime-sieve) supplies `certxiv.json`, `CLAIM_MAP.md`, both Python scripts and the `lean/` directory. Use a public revision containing all these files for journal replay. The formal project alone is pinned separately for reference. Journal verification of the new version is pending.
+For a new replay, use the public v3 commit of the [publication repository](https://github.com/kummahiih/Probability-root-prime-sieve) with `certxiv.json`, three independent script invocations and the unchanged `lean/` tree. The claim map and source guide identify the scope and provenance of each check. Stationarity, the general score theorem, the histogram limit and the energy estimates have written proofs. Version 3 has no journal verification record in this package.
 
 ## Authorship and tools
 
@@ -28,8 +28,8 @@ Pauli Rikula proposed the probability-root interpretation in Section 2, proofrea
 
 ## Revision summary
 
-We characterize the unique normalized symmetric report score with bounded row totals for any fixed number of walkers. We prove a uniform error bound for the transform of a finite probability root and distinguish it from the sum of row energies. We expand the one-row estimate, crossing argument and smoothing lemma, identify the earlier results used for comparison, reconcile the verifier snapshots and supply a standalone Lean proof of finite two-walker reconstruction.
+Version 3 corrects our substitution into Proposition 98 of Báez-Duarte, Balazard, Landreau and Saias. For a positive increment the quadratic coefficient is $-3/4$. Sections 9 and 9.1 show both derivations, give the conversion to the weighted distance and report an independent full-integral test at three scales. Sections 6–8 and the two energy theorems are unchanged. The new text distinguishes the historical results, links to the exact earlier chapter and verifier snapshots and explains the scope of the v2 replay.
 
 ## Author review
 
-Review the authorship statement on page 17. The PDF has 18 pages. The link on page 1 opens the twelve references on page 18. This package is for a revision of the existing article. The existing licence carries over. The author reviews the agreement and decides whether to publish the revision on [certXiv](https://certxiv.org/account).
+The authorship statement is on page 18 of 19. The link on page 1 opens the twelve references on page 19. This package is for a revision of the existing article. The author reviews the licence and agreements and decides whether to publish the revision on [certXiv](https://certxiv.org/account).
