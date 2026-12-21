@@ -4,6 +4,8 @@
 
 [Read the paper](sieve-mean-square.pdf) · [Worked chapter](chapter.md) · [Literature study](literature.md) · [LaTeX](sieve-mean-square.tex) · [BibTeX](references.bib) · [Claim map](CLAIM_MAP.md) · [Submission files](certxiv-submission.zip)
 
+[Download the complete PDF (13 pages)](https://github.com/kummahiih/Probability-root-prime-sieve/raw/main/sieve-mean-square.pdf) · [References on page 13](https://raw.githubusercontent.com/kummahiih/Probability-root-prime-sieve/main/sieve-mean-square.pdf#page=13) · [All ten references on GitHub](#references)
+
 ## What changes when the graph grows?
 
 Two walkers arrive at 3. At size 12 their eligible origins are 1, 6, 9 and 12. The sieve keeps two and deletes two. At size 15 another retained origin appears. The balance changes from zero to one. At size 18 it returns to zero.
@@ -25,7 +27,8 @@ These are results about averages. They do not determine the locations of individ
 | 3–5 | Two rows followed through a doubling, the meaning of each factor in the energy and the count from 10 to 15 |
 | 6–7 | Proof of the finite estimate and the change of variables that gives the critical line |
 | 8–11 | Disjoint crossings, overlapping crossings and the return to a sharp frequency interval |
-| 12–13 | What graph size suffices, verification scope, authorship and linked references |
+| 12 | What graph size suffices, verification scope and authorship |
+| 13 | All ten references with links to the cited works |
 
 The [first draft](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/paper/sieve-mean-square/sieve-mean-square.pdf) and [original chapter](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/doc/sieve-mean-square.md) remain available. This revision expands the explanation and the finite checks. The two theorem statements and their scope are unchanged.
 
@@ -47,4 +50,19 @@ The [verification ZIP](sieve-mean-square-verification.zip) also contains the [Le
 
 The [submission ZIP](certxiv-submission.zip) contains the matching PDF, LaTeX source, [abstract](abstract.txt), [BibTeX](references.bib) and [form details](SUBMISSION.md). The [replay manifest](certxiv.json) runs the standard-library verifier at the root of this public repository. Version 2 means the second manuscript draft. No journal identifier has been assigned here.
 
-The original research project tracks the revised text in [PR #304](https://github.com/kummahiih/python-lattice-filtration-equations/pull/304). To rebuild the PDF, run `pdflatex -halt-on-error sieve-mean-square.tex` three times with a full TeX Live installation. The bibliography and both diagrams are in the source.
+The [original research project](https://github.com/kummahiih/python-lattice-filtration-equations/pull/304) records the earlier copy of the second draft. This publication copy clarifies the contributions and adds links to the bibliography. To rebuild the PDF, run `pdflatex -halt-on-error sieve-mean-square.tex` three times with a full TeX Live installation. The bibliography and both diagrams are in the source.
+
+## References
+
+The numbers below match the citations in the paper. In the downloaded PDF, select **References on page 13** on the first page or select any citation number to go to its entry.
+
+1. Hardy and Littlewood (1916). [Contributions to the theory of the Riemann zeta-function and the theory of the distribution of primes](https://doi.org/10.1007/BF02422942).
+2. Ingham (1928). [Mean-value theorems in the theory of the Riemann zeta-function](https://doi.org/10.1112/plms/s2-27.1.273).
+3. Atkinson (1949). [The mean-value of the Riemann zeta function](https://doi.org/10.1007/BF02395027).
+4. Montgomery and Vaughan (1974). [Hilbert’s inequality](https://doi.org/10.1112/jlms/s2-8.1.73).
+5. Bellemare, Langlois and Ransford (2019). [A positivity conjecture related to the Riemann zeta function](https://doi.org/10.1080/00029890.2019.1651165). [arXiv version](https://arxiv.org/abs/2011.02847).
+6. Van der Pol (1947). [An electro-mechanical investigation of the Riemann zeta function in the critical strip](https://doi.org/10.1090/S0002-9904-1947-08920-5).
+7. Báez-Duarte, Balazard, Landreau and Saias (2005). [Étude de l’autocorrélation multiplicative de la fonction « partie fractionnaire »](https://doi.org/10.1007/s11139-005-0834-4).
+8. Báez-Duarte, Balazard, Landreau and Saias (2003). [Sur l’autocorrélation multiplicative de la fonction « partie fractionnaire »](https://arxiv.org/abs/math/0306251). This version contains Propositions 84–87 and 98.
+9. Rikula (2026). [Reconstructing ordered prime sieves from stationary random-walk agreements](https://certxiv.org/abs/certxiv:2612.00128v3).
+10. Pitman (1968). [On the behaviour of the characteristic function of a probability distribution in the neighbourhood of the origin](https://doi.org/10.1017/S1446788700006121).

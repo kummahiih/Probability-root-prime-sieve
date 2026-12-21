@@ -50,7 +50,7 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\fr}[1]{\lbrace#1\rbrace}
 \newcommand{\pagehead}[3]{\newpage\markright{#2}\heading{#1}{#3}}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi:\,#1}}}
 \newcommand{\proofend}{\hfill\(\square\)}
 \newcommand{\nextpart}[3]{\newpage\markright{#2}\pdfbookmark[2]{#3}{part#1}{\sffamily\bfseries\fontsize{17.2}{20.8}\selectfont\color{ink}\textcolor{green}{#1}\hspace{.55em}#3\par}\vspace{4pt}}
 \title{Moving sieve boundaries and the mean square of the Riemann zeta function}
@@ -62,7 +62,8 @@
 {\sffamily\bfseries\fontsize{23.8}{26.8}\selectfont\color{ink}\raggedright
 Moving sieve boundaries and the mean square of the Riemann zeta function\par}
 {\large\textbf{Pauli Rikula}}\enspace {\sffamily\color{ash}Independent researcher}\hfill
-{\smallhdr\color{green}VERSION 2}\par
+{\sffamily\small\bfseries\hyperref[last]{References on page~\pageref*{last}}}
+\hspace{10pt}{\smallhdr\color{soft}\textbar}\hspace{10pt}{\smallhdr\color{green}VERSION 2}\par
 \medskip
 \key{Abstract.}
 Two independent walkers arrive at the same odd vertex of a divisibility graph. We ask whether each incoming edge survives the first step of a prime sieve. The difference between the square roots of two joint meeting probabilities, measured in units of one edge, gives one binary digit. Reading that digit at different graph sizes recovers the fractional part. We show how the logarithm in the critical-line mean square of the Riemann zeta function arises by counting when new origins become available. On a common interval of graph sizes from $X$ to $2X$, the two signals each have weighted Fourier energy $T\log\min(X,T)+O(T)$ up to frequency $T$. Their mixed term is $O(T)$. On the full scale axis we count disjoint crossings and estimate the overlaps. Fourier inversion then gives the classical two-term zeta mean square with error $O(\sqrt T\log T)$ without using the zeta functional equation or a prior mean-value estimate.
@@ -469,49 +470,49 @@ In particular~\cite[Proposition 98]{BBLS2003} at the rational $1/1$ gives the ex
 \subhead{Reproducibility and limits}
 The \href{https://github.com/kummahiih/Probability-root-prime-sieve/tree/19b1a7071dc4aa542197787511c8ec9dc003402d}{verification snapshot} at \texttt{19b1a7071dc4} contains \texttt{verify\_sieve\_mean\_square.py}. It enumerates 992 odd rows through $N=64$, checks 310 doubling prefixes and compares the two diagonal counts and the mixed count on 145 windows. For Section 6 it partitions at the discontinuities of both floors and encloses $\log q$ by 24 odd powers of $(q-1)/(q+1)$ with a geometric tail. A deliberate extension to $K+1$ at $d=1/10$ fails, as it should. The \href{https://github.com/kummahiih/python-lattice-filtration-equations/blob/c61d90d3c3b60db499ae761cc02ddc3a94c544a4/lean/LatticeFiltration/Sieve/MeanSquare.lean}{Lean file} proves integer row and finite digit identities. The estimates, transforms and asymptotics are mathematical arguments outside the replay.
 
-\subhead{Authorship and tools}
-The research question and the ordered sieve come from Pauli Rikula's project. OpenAI's ChatGPT and Codex assisted substantially with the derivations, literature study, manuscript, software and checks.
+\pdfbookmark[2]{Authorship and tools}{authorship}\subhead{Authorship and tools}
+Pauli Rikula proposed the probability-root interpretation in Section 2, proofread parts of the manuscript and checked whether the references appeared in the PDF. OpenAI's ChatGPT and Codex developed the remaining mathematical arguments, wrote the proofs, reviewed the literature, drafted the manuscript, wrote the software and ran the computational checks.
 
 
-\newpage\markright{REFERENCES}\pdfbookmark[1]{References}{refs}
+\newpage\markright{REFERENCES}\phantomsection\pdfbookmark[1]{References}{refs}
 \label{last}
 \begingroup\fontsize{10.5}{13.5}\selectfont
 \renewcommand{\refname}{\sffamily\color{ink}References}
 \begin{thebibliography}{10}
-\setlength{\itemsep}{5pt}
+\raggedright\setlength{\itemsep}{6pt}
 \bibitem{HardyLittlewood1916} G. H. Hardy and J. E. Littlewood.
-Contributions to the theory of the Riemann zeta-function and the theory of the distribution of primes. \emph{Acta Mathematica} \textbf{41} (1916), 119--196.
+Contributions to the theory of the Riemann zeta-function and the theory of the distribution of primes. \emph{Acta Mathematica} \textbf{41} (1916), 119--196.\newline
 \doi{10.1007/BF02422942}. See Section 2.41.
 \bibitem{Ingham1928} A. E. Ingham.
-Mean-value theorems in the theory of the Riemann zeta-function. \emph{Proceedings of the London Mathematical Society} (2) \textbf{27} (1928), 273--300.
+Mean-value theorems in the theory of the Riemann zeta-function. \emph{Proceedings of the London Mathematical Society} (2) \textbf{27} (1928), 273--300.\newline
 \doi{10.1112/plms/s2-27.1.273}. See Theorem A$'$, p.~294.
 \bibitem{Atkinson1949} F. V. Atkinson.
 The mean-value of the Riemann zeta function.
-\emph{Acta Mathematica} \textbf{81} (1949), 353--376.
+\emph{Acta Mathematica} \textbf{81} (1949), 353--376.\newline
 \doi{10.1007/BF02395027}. See the historical account on pp.~353--354.
 \bibitem{MontgomeryVaughan1974} H. L. Montgomery and R. C. Vaughan.
-Hilbert's inequality. \emph{Journal of the London Mathematical Society} (2) \textbf{8} (1974), 73--82.
+Hilbert's inequality. \emph{Journal of the London Mathematical Society} (2) \textbf{8} (1974), 73--82.\newline
 \doi{10.1112/jlms/s2-8.1.73}.
 \bibitem{BellemareLangloisRansford2019} H. Bellemare, Y. Langlois and T. Ransford.
 A positivity conjecture related to the Riemann zeta function.
-\emph{American Mathematical Monthly} \textbf{126} (2019), 891--904.
+\emph{American Mathematical Monthly} \textbf{126} (2019), 891--904.\newline
 \doi{10.1080/00029890.2019.1651165}. See also \href{https://arxiv.org/abs/2011.02847}{arXiv:2011.02847}, (1) and Lemma 5.
 \bibitem{vanDerPol1947} B. van der Pol.
 An electro-mechanical investigation of the Riemann zeta function in the critical strip.
-\emph{Bulletin of the American Mathematical Society} \textbf{53} (1947), 976--981.
+\emph{Bulletin of the American Mathematical Society} \textbf{53} (1947), 976--981.\newline
 \doi{10.1090/S0002-9904-1947-08920-5}. See (9)--(11).
 \bibitem{BBLS2005} L. B\'aez-Duarte, M. Balazard, B. Landreau and \'E. Saias.
 \'Etude de l'autocorr\'elation multiplicative de la fonction ``partie fractionnaire''.
-\emph{Ramanujan Journal} \textbf{9} (2005), 215--240.
+\emph{Ramanujan Journal} \textbf{9} (2005), 215--240.\newline
 \doi{10.1007/s11139-005-0834-4}.
 \bibitem{BBLS2003} L. B\'aez-Duarte, M. Balazard, B. Landreau and \'E. Saias.
-Sur l'autocorr\'elation multiplicative de la fonction ``partie fractionnaire''.
-\href{https://arxiv.org/abs/math/0306251}{arXiv:math/0306251} (2003). Proposition numbers refer to this document, especially 84--87 and 98.
-\bibitem{Rikula2026} P. Rikula. Reconstructing ordered prime sieves from stationary random-walk agreements. \emph{certXiv Journal of Certified and Reproducible Science} \textbf{1} (2026).
+Sur l'autocorr\'elation multiplicative de la fonction ``partie fractionnaire''.\newline
+\href{https://arxiv.org/abs/math/0306251}{arXiv:math/0306251} (2003). See Propositions 84--87 and 98 in this version.
+\bibitem{Rikula2026} P. Rikula. Reconstructing ordered prime sieves from stationary random-walk agreements. \emph{certXiv Journal of Certified and Reproducible Science} \textbf{1} (2026).\newline
 \href{https://certxiv.org/abs/certxiv:2612.00128v3}{certXiv:2612.00128v3}.
 \bibitem{Pitman1968} E. J. G. Pitman.
 On the behaviour of the characteristic function of a probability distribution in the neighbourhood of the origin.
-\emph{Journal of the Australian Mathematical Society} \textbf{8} (1968), 423--443.
+\emph{Journal of the Australian Mathematical Society} \textbf{8} (1968), 423--443.\newline
 \doi{10.1017/S1446788700006121}.
 \end{thebibliography}
 \endgroup
