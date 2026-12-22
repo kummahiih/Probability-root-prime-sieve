@@ -1,8 +1,8 @@
 # Moving sieve boundaries and the mean square of the Riemann zeta function
 
-**Version 3 manuscript · 21 December 2026** · Pauli Rikula · Independent researcher
+**Version 3 · 21 December 2026** · Pauli Rikula · Independent researcher
 
-[certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published v2 PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Source of v2](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5)
+[certXiv:2612.00135v3](https://certxiv.org/abs/certxiv:2612.00135v3) · [Published v3 PDF](https://certxiv.org/pdf/certxiv:2612.00135v3.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516861) · [Source of v3](https://github.com/kummahiih/Probability-root-prime-sieve/tree/54971a57f58fbe4b9c215ddd28e9f8385d13bf89)
 
 [v3 PDF, 19 pages](sieve-mean-square.pdf) · [Worked chapter](chapter.md) · [Literature study](literature.md) · [Twelve references](#references)
 
@@ -15,6 +15,8 @@
 [Finite reconstruction claim](https://certxiv.org/abs/certxiv:2612.00135v2#claim-walker-reconstruction) · [Score characterization](https://certxiv.org/abs/certxiv:2612.00135v2#claim-unique-report-score) · [Root transform](https://certxiv.org/abs/certxiv:2612.00135v2#claim-conditional-root-transform) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Review of v1](https://certxiv.org/abs/certxiv:2612.00135v1#ai-review)
 
 ## What certXiv verified in v2
+
+[certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published v2 PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Source of v2](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5)
 
 Version 2 earned **TCB-0** on 21 December 2026. The [journal replay report](https://certxiv.org/objects/verifications/job-02e2a0f6b1ba/FYKODVEZEEMGTO2RGHS4YF2MG2/report.json) records a Lean 4.34.0 kernel check of 16 theorems and successful runs of both Python scripts at commit [99c90872e7](https://github.com/kummahiih/Probability-root-prime-sieve/tree/99c90872e7ed1a7cfbd4f5f7066cb452d7b872a5).
 
