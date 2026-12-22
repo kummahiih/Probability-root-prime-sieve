@@ -2,11 +2,11 @@
 
 [Ordered sieve](https://github.com/kummahiih/python-lattice-filtration-equations/blob/main/doc/sieve-family.md) · [Paper and replay repository](https://github.com/kummahiih/Probability-root-prime-sieve) · [v3 manuscript](sieve-mean-square.pdf) · [Literature study](literature.md)
 
-[certXiv:2612.00135v2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00135v2.pdf) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Research repository](https://github.com/kummahiih/python-lattice-filtration-equations)
+[certXiv:2612.00135v3](https://certxiv.org/abs/certxiv:2612.00135v3) · [Published v3 PDF](https://certxiv.org/pdf/certxiv:2612.00135v3.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516861) · [Version 2](https://certxiv.org/abs/certxiv:2612.00135v2) · [Review of v2](https://certxiv.org/abs/certxiv:2612.00135v2#ai-review) · [Version 1](https://certxiv.org/abs/certxiv:2612.00135v1) · [Research repository](https://github.com/kummahiih/python-lattice-filtration-equations)
 
 **Version 3.** The local paper and this chapter correct the quadratic
 coefficient in the comparison with earlier work. Section 9 derives it
-in two ways. The published paper and review linked above are for v2.
+in two ways. The earlier review covers v2.
 
 ## 1. What changes when the graph grows?
 
